@@ -24,11 +24,11 @@ public class Screenshot {
 
         TakesScreenshot camera = (TakesScreenshot) driver;
         File temp = camera.getScreenshotAs(OutputType.FILE);
-        Files.copy(temp.toPath(), Path.of("screenshot.png"), StandardCopyOption.REPLACE_EXISTING);
-       /* String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss_SSS"));
+        /*Files.copy(temp.toPath(), Path.of("screenshot.png"), StandardCopyOption.REPLACE_EXISTING); */
+        String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss_SSS"));
         Path dest = Path.of("screenshots", "Screenshot_" + timestamp + ".png");
         Files.createDirectories(dest.getParent());
-        Files.copy(temp.toPath(), dest); */
+        Files.copy(temp.toPath(), dest);
         driver.quit();
     }
 }
