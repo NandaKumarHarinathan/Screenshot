@@ -17,10 +17,10 @@ import java.time.format.DateTimeFormatter;
 public class Screenshot {
     public static void main(String[] args) throws IOException, InterruptedException {
         WebDriver driver = new ChromeDriver();
-        driver.get("http://airportzo.net.in");
+        driver.get("http://google.com");
         driver.manage().window().maximize();
 
-        Thread.sleep(30000);
+        Thread.sleep(1000);
 
         TakesScreenshot camera = (TakesScreenshot) driver;
         File temp = camera.getScreenshotAs(OutputType.FILE);
